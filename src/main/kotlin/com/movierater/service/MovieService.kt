@@ -11,6 +11,7 @@ import jakarta.transaction.Transactional
 import jakarta.validation.Valid
 import org.springframework.http.HttpStatus
 import org.springframework.stereotype.Service
+import org.springframework.ui.Model
 import java.time.LocalDateTime
 
 @Service
@@ -70,7 +71,10 @@ class MovieService(
         reviewEntity.createdAt = LocalDateTime.now()
 
         val savedEntity = reviewRepository.save(reviewEntity)
-        stompService.sendNotification(imdbId, UserReview(userEntity.username, savedEntity.reviewText, savedEntity.createdAt))
+        stompService.sendNotification(
+            imdbId,
+            UserReview(userEntity.username, savedEntity.reviewText, savedEntity.createdAt, reviewEntity.rating)
+        )
 
         return MovieResponse(
             imdbId = imdbId,
@@ -104,7 +108,7 @@ class MovieService(
 
         val userReviews = reviewRepository.findByMovieOrderByCreatedAtDesc(movieEntity)
             .filter { it.reviewText != null }
-            .map { UserReview(it.user?.username ?: "", it.reviewText, it.createdAt) }
+            .map { UserReview(it.user?.username ?: "", it.reviewText, it.createdAt, it.rating) }
 
         return MovieDetailsResponse(
             imdbId = movieEntity.imdbId,
@@ -115,4 +119,16 @@ class MovieService(
             imageUrl = movieEntity.imageUrl
         )
     }
+
+    fun customizeMoviePage(model: Model, imdbId: String) {
+        val response: MovieDetailsResponse = getMovieDetails(imdbId)
+        model.addAttribute("title", response.title);
+        model.addAttribute("rating", response.averageRating);
+        model.addAttribute("desc", response.description);
+        model.addAttribute("hasReviews", !response.reviews.isEmpty());
+        model.addAttribute("reviews", response.reviews);
+        model.addAttribute("posterUrl", response.imageUrl);
+    }
+
+
 }

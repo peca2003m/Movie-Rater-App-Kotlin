@@ -24,7 +24,7 @@ interface ReviewRepository : JpaRepository<ReviewEntity, Int> {
     fun findByUser(@Param("user") user: UserEntity): List<ReviewEntity>
 
     @Query(value = "select avg(rating) from review where movie_id = :movieId", nativeQuery = true)
-    fun getAvgRating(@Param("movieId") movieId: Int): Double
+    fun getAvgRating(@Param("movieId") movieId: Int): Double?
 
     @Query("SELECT r FROM ReviewEntity r WHERE r.movie = :movie ORDER BY r.createdAt DESC")
     fun findByMovieOrderByCreatedAtDesc(@Param("movie") movie: MovieEntity): List<ReviewEntity>

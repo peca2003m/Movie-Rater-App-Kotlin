@@ -26,6 +26,8 @@ class SecurityConfig {
             .authorizeHttpRequests { auth -> auth
                 .requestMatchers("/swagger-ui/**", "/v3/api-docs/**").permitAll()
                 .requestMatchers("/auth/register", "/auth/pre-register", "/ws/**").permitAll()
+                .requestMatchers("/titles/**").permitAll()
+                .requestMatchers("/movie_page.css").permitAll()
                 .anyRequest().authenticated()
             }
             .httpBasic(Customizer.withDefaults())

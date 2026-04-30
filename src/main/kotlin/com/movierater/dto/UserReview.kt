@@ -8,6 +8,8 @@ data class UserReview(
 
     val review: String,
 
-    val createdAt: LocalDateTime
+    val createdAt: LocalDateTime,
+
+    val rating: Int?
 
 )

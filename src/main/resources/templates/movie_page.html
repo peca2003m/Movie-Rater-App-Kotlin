@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title >Movie Title</title>
+    <link rel="stylesheet" th:href="@{/movie_page.css}">
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1 th:text="${title}"></h1>
+    </div>
+
+    <div class="content">
+        <div>
+            <img
+                    th:src="${posterUrl}"
+                    alt="Movie Poster"
+                    class="poster">
+        </div>
+
+        <div class="info-section">
+            <div class="rating-box">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <div class="average" th:text="${rating}"></div>
+                <div class="label">Average rating</div>
+            </div>
+
+            <div class="description">
+                <h3 style="margin-bottom: 15px; color: #667eea;">Description</h3>
+                <p th:text="${desc}">
+                </p>
+            </div>
+
+            <div class="reviews-section">
+                <h2>Reviews</h2>
+
+                <div th:if="${!hasReviews}" class="no-reviews">
+                    Still no reviews for this movie
+                </div>
+                <div th:if="${hasReviews}">
+                    <div th:each="review : ${reviews}" class="review-card" >
+                        <div class="review-header">
+                            <div class="reviewer">
+                                <span class="reviewer-name" th:text="${review.username}"></span>
+                                <span class="reviewer-rating">
+                                        ⭐ <span th:text="${review.rating}"></span>/10
+                                    </span>
+                            </div>
+                            <!--th:text="${#temporals.format(review.createdAt, 'dd.MM.yyyy')}"-->
+                            <div class="review-date" th:text="${#temporals.format(review.createdAt, 'dd.MM.yyyy')}"></div>
+                        </div>
+                        <div class="review-text" th:text="${review.review}"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

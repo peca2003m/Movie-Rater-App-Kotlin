@@ -8,7 +8,7 @@ data class MovieDetailsResponse(
 
     val imageUrl: String,
 
-    val averageRating: Double,
+    val averageRating: Double?,
 
     val reviews: List<UserReview>,
 
